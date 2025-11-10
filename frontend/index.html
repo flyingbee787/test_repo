@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>五子棋游戏</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>五子棋游戏</h1>
+        
+        <div class="game-info">
+            <div class="status">
+                <span id="current-player">等待开始...</span>
+                <span id="game-status">-</span>
+            </div>
+            
+            <div class="controls">
+                <button id="start-btn">开始游戏</button>
+                <button id="restart-btn">重新开始</button>
+                <button id="undo-btn">悔棋</button>
+            </div>
+            
+            <div class="mode-selector">
+                <label>
+                    <input type="radio" name="game-mode" value="pvp" checked> 双人对战
+                </label>
+                <label>
+                    <input type="radio" name="game-mode" value="ai"> 人机对战
+                </label>
+                
+                <div class="ai-difficulty" id="ai-difficulty" style="display: none;">
+                    <label>
+                        <select id="difficulty-select">
+                            <option value="easy">简单</option>
+                            <option value="medium" selected>中等</option>
+                            <option value="hard">困难</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-board">
+            <canvas id="chessboard" width="480" height="480"></canvas>
+        </div>
+        
+        <div class="winner-message" id="winner-message" style="display: none;">
+            <h2 id="winner-text"></h2>
+            <button id="play-again-btn">再来一局</button>
+        </div>
+    </div>
+    
+    <script src="js/api.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/ui.js"></script>
+</body>
+</html>
